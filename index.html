@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will you be my Valentine?</title>
+
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #fce4ec;
+      font-family: 'Arial', sans-serif;
+      overflow: hidden;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.85);
+      padding: 40px;
+      border-radius: 30px;
+      text-align: center;
+      max-width: 500px;
+      width: 90%;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    #display-image {
+      width: 200px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 2.3rem;
+      color: #333;
+    }
+
+    .buttons {
+      position: relative;
+      margin-top: 30px;
+      height: 90px;
+    }
+
+    button {
+      padding: 12px 30px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: 0.25s;
+      user-select: none;
+    }
+
+    #yes-btn {
+      background-color: #e91e63;
+      color: white;
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      z-index: 2;
+    }
+
+    #no-btn {
+      background-color: #fff;
+      color: #333;
+      position: absolute;
+      right: 0;
+      top: 0;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      touch-action: none;
+    }
+
+    .success-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: fadeIn 0.6s ease-in;
+    }
+
+    .success-content p {
+      font-size: 1.5rem;
+      margin: 10px 0;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container" id="main-card">
+    <div id="content-wrapper">
+      <img
+        id="display-image"
+        src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExazh3a3piZzdoYThkaTJpY3p4ZGJ3ajVlMDYzNmVldndmY3drZ3FsYSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/VQRPENY0Tm2puBhvYz/giphy.gif"
+        alt="cute cat"
+      />
+
+      <h1>Srujaya, will you be my Valentine?</h1>
+
+      <div class="buttons" id="button-group">
+        <button id="yes-btn">Yes</button>
+        <button id="no-btn">No</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('no-btn');
+    const yesBtn = document.getElementById('yes-btn');
+    const container = document.getElementById('content-wrapper');
+    const playground = document.getElementById('button-group');
+
+    function moveNoButton() {
+      const pad = 10;
+
+      const areaW = playground.clientWidth;
+      const areaH = playground.clientHeight;
+
+      const btnW = noBtn.offsetWidth;
+      const btnH = noBtn.offsetHeight;
+
+      const maxX = Math.max(pad, areaW - btnW - pad);
+      const maxY = Math.max(pad, areaH - btnH - pad);
+
+      const x = Math.floor(Math.random() * (maxX - pad + 1)) + pad;
+      const y = Math.floor(Math.random() * (maxY - pad + 1)) + pad;
+
+      noBtn.style.left = x + 'px';
+      noBtn.style.top  = y + 'px';
+    }
+
+    // Desktop hover
+    noBtn.addEventListener('mouseenter', moveNoButton);
+
+    // Mobile + Desktop: escape BEFORE click
+    noBtn.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      moveNoButton();
+    });
+
+    // Safety net
+    noBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      moveNoButton();
+      return false;
+    });
+
+    // Yes button action
+    yesBtn.addEventListener('click', () => {
+      container.innerHTML = `
+        <div class="success-content">
+          <h1>💖 YAY!!! 💖</h1>
+          <p>Best decision ever 😘</p>
+          <img
+            src="https://media.giphy.com/media/TdfyKrN7HGTIY/giphy.gif"
+            style="width: 250px; border-radius: 10px;"
+          />
+          <p>I love you ❤️</p>
+        </div>
+      `;
+
+      document.getElementById('main-card').style.background = 'transparent';
+      document.getElementById('main-card').style.boxShadow = 'none';
+    });
+
+    // Start playful
+    moveNoButton();
+  </script>
+
+</body>
+</html>
